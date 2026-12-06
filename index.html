@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter for Ruth</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #260b19;
+  color: white;
+  overflow-x: hidden;
+}
+
+.page {
+  min-height: 100vh;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 25px;
+}
+
+.page.active {
+  display: flex;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(15px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* FIRST PAGE */
+#welcome {
+  background: linear-gradient(135deg, #310d22, #8b2149, #e46b89);
+}
+
+h1 {
+  font-size: 48px;
+  color: #ffe0e9;
+  text-shadow: 0 0 20px #ff8eae;
+}
+
+.subtitle {
+  font-size: 17px;
+  color: #ffe1eb;
+  margin-bottom: 30px;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 15px 30px;
+  background: #ffb5ca;
+  color: #57152f;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* SECOND PAGE */
+#letterPage {
+  background:
+    linear-gradient(rgba(35, 5, 22, .78), rgba(35, 5, 22, .88)),
+    url("background.jpg") center/cover fixed;
+  padding: 35px 18px;
+}
+
+.letter {
+  width: 100%;
+  max-width: 650px;
+  background: rgba(255, 235, 241, .94);
+  color: #552137;
+  padding: 30px 24px;
+  border-radius: 18px;
+  box-shadow: 0 0 35px rgba(255, 120, 160, .35);
+  text-align: left;
+  line-height: 1.8;
+  position: relative;
+  z-index: 2;
+}
+
+.letter h2 {
+  text-align: center;
+  color: #a52e57;
+  font-size: 27px;
+}
+
+.signature {
+  text-align: right;
+  font-style: italic;
+  font-weight: bold;
+}
+
+/* ROSE ANIMATION */
+.rose {
+  position: fixed;
+  top: -50px;
+  z-index: 5;
+  pointer-events: none;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.footer {
+  margin-top: 25px;
+  color: #ffd2e0;
+  font-style: italic;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE ONE -->
+<section class="page active" id="welcome">
+  <h1>Hi Ruth 🌹</h1>
+  <p class="subtitle">There is something I'd like you to read...</p>
+  <button onclick="showLetter()">Open your letter 💌</button>
+</section>
+
+<!-- PAGE TWO -->
+<section class="page" id="letterPage">
+
+  <div class="letter">
+    <h2>🌹 A Letter for You 🌹</h2>
+
+    <p><strong>Dear OG Esther,</strong></p>
+
+    <p>
+    I hope you're doing well. I wanted to reach out and share a
+    quick note of appreciation—while also being honest about
+    how things came together.
+    </p>
+
+    <p>
+    I truly value your presence and all the experience you bring
+    to the table. At the same time, I have to give myself real
+    credit for the work, effort, and drive I put into making
+    this happen.
+    </p>
+
+    <p>
+    A lot of what came through was built on my own initiative
+    and persistence, and I'm proud of what I brought to it.
+    </p>
+
+    <p>
+    Thanks for everything, and I look forward to what's next.
+    </p>
+
+    <p class="signature">
+      Warmly,<br>
+      Rashid ❤️
+    </p>
+  </div>
+
+  <p class="footer">With appreciation 🌹</p>
+
+  <button onclick="goBack()">Back</button>
+
+</section>
+
+<script>
+function showLetter() {
+  document.getElementById("welcome").classList.remove("active");
+  document.getElementById("letterPage").classList.add("active");
+  createRoses();
+}
+
+function goBack() {
+  document.getElementById("letterPage").classList.remove("active");
+  document.getElementById("welcome").classList.add("active");
+}
+
+function createRoses() {
+  if (document.querySelector(".rose")) return;
+
+  for (let i = 0; i < 22; i++) {
+    let rose = document.createElement("div");
+    rose.className = "rose";
+    rose.innerHTML = Math.random() > 0.5 ? "🌹" : "🌸";
+    rose.style.left = Math.random() * 100 + "vw";
+    rose.style.animationDuration = (5 + Math.random() * 8) + "s";
+    rose.style.animationDelay = (Math.random() * 7) + "s";
+    rose.style.fontSize = (15 + Math.random() * 18) + "px";
+    document.body.appendChild(rose);
+  }
+}
+</script>
+
+</body>
+</html>
